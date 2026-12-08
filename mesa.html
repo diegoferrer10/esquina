@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="robots" content="noindex">
+<title>Bienvenido · La EsQuina Gastrobar</title>
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,500,700,701&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --naranja: #E78F23; --naranja-2: #F2A548; --noche: #0B0B0B; --noche-2: #161412; --noche-3: #211E1B;
+  --crema: #FBF4E9; --crema-70: rgba(251,244,233,.72); --crema-50: rgba(251,244,233,.56); --linea: rgba(251,244,233,.12);
+  --serif: "Sentient", Georgia, serif; --sans: "General Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--noche); }
+body { margin: 0; min-height: 100svh; font: 400 1rem/1.5 var(--sans); color: var(--crema); background: var(--noche); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--naranja); color: var(--noche); }
+:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.page { max-width: 460px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; min-height: 100svh; }
+.top { display: flex; align-items: center; justify-content: space-between; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo svg { width: 46px; color: var(--crema); }
+.logo b { font: 700 italic 1.25rem/1 var(--serif); }
+.lang { height: 36px; min-width: 44px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--linea); background: transparent; font-weight: 500; font-size: .82rem; letter-spacing: .04em; cursor: pointer; }
+
+.hello { margin: 44px 0 26px; }
+.hello h1 { margin: 0; font: 700 italic clamp(2.6rem, 12vw, 3.4rem)/.98 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.hello h1 span { color: var(--naranja); }
+.hello p { margin: 14px 0 0; color: var(--crema-70); }
+.table { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: var(--noche-3); color: var(--crema); font-size: .88rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.table i { width: 6px; height: 6px; border-radius: 50%; background: var(--naranja); }
+
+.notice { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: rgba(231,143,35,.14); color: var(--naranja-2); font-size: .94rem; font-weight: 500; }
+
+/* Acción principal */
+.menu-cta { position: relative; display: flex; align-items: center; gap: 16px; min-height: 92px; padding: 20px 22px; border-radius: 18px; background: var(--naranja); color: var(--noche); text-decoration: none; overflow: hidden; transition: transform .2s var(--ease), background-color .2s; }
+.menu-cta:active { transform: scale(.985); }
+@media (hover: hover) { .menu-cta:hover { background: var(--naranja-2); } }
+.menu-cta svg { flex: none; width: 30px; height: 30px; }
+.menu-cta b { display: block; font: 700 italic 1.7rem/1.05 var(--serif); }
+.menu-cta small { display: block; margin-top: 3px; font-size: .9rem; opacity: .78; }
+.menu-cta .arrow { margin-left: auto; width: 22px; height: 22px; transition: transform .25s var(--ease); }
+.menu-cta:hover .arrow { transform: translateX(4px); }
+
+/* Wi‑Fi */
+.wifi { margin-top: 12px; padding: 18px 20px 20px; border-radius: 18px; background: var(--noche-2); border: 1px solid var(--linea); }
+.wifi-h { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.wifi-h svg { width: 22px; height: 22px; color: var(--naranja); }
+.wifi dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 14px 0 0; }
+.wifi dt { color: var(--crema-50); font-size: .88rem; }
+.wifi dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.wifi dd.pass { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1.02rem; letter-spacing: .02em; }
+.wifi dd.muted { color: var(--crema-70); font-family: var(--sans); font-weight: 400; }
+.copy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 48px; margin-top: 16px; border-radius: 12px; border: 1px solid var(--linea); background: var(--noche-3); font-weight: 500; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.copy svg { width: 18px; height: 18px; }
+.copy:active { background: #2b2723; }
+.copy.done { border-color: rgba(231,143,35,.5); color: var(--naranja-2); }
+
+/* Llamar al mesero (solo con servidor de sala) */
+.call { margin-top: 12px; padding: 18px 20px 20px; border-radius: 18px; background: var(--noche-2); border: 1px solid var(--linea); }
+.call-h { margin: 0 0 14px; font-weight: 600; }
+.call-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.call-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 96px; padding: 14px; border-radius: 14px; border: 1px solid var(--linea); background: var(--noche-3); text-align: left; font-weight: 600; cursor: pointer; transition: transform .2s var(--ease), background-color .2s, border-color .2s; }
+.call-btn svg { width: 24px; height: 24px; color: var(--naranja); }
+.call-btn:active { transform: scale(.97); }
+@media (hover: hover) { .call-btn:hover { border-color: rgba(231,143,35,.5); } }
+.call-btn[disabled] { opacity: .5; cursor: default; }
+.call-st { display: flex; gap: 14px; align-items: flex-start; }
+.call-st .dot { flex: none; position: relative; width: 12px; height: 12px; margin-top: 6px; border-radius: 50%; background: var(--naranja); }
+.call-st .dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--naranja); opacity: 0; animation: ping 1.6s var(--ease) infinite; }
+.call-st.on .dot { background: #7bd389; } .call-st.on .dot::after { border-color: #7bd389; }
+@keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .call-st .dot::after { animation: none; } }
+.call-st b { display: block; font: 700 italic 1.35rem/1.15 var(--serif); }
+.call-st small { display: block; margin-top: 2px; color: var(--crema-70); }
+.call-x { margin-top: 14px; padding: 0; border: 0; background: none; color: var(--crema-50); font-size: .88rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.call-msg { margin: 12px 0 0; color: var(--naranja-2); font-size: .9rem; }
+
+/* Kit para echar chisme */
+.chisme { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 16px 20px; border-radius: 18px; background: var(--noche-2); border: 1px solid rgba(231,143,35,.45); text-decoration: none; transition: background-color .2s; }
+.chisme:active { background: var(--noche-3); }
+@media (hover: hover) { .chisme:hover { background: var(--noche-3); } }
+.chisme svg { flex: none; width: 26px; height: 26px; color: var(--naranja); }
+.chisme b { display: block; font-weight: 600; }
+.chisme small { display: block; color: var(--crema-50); font-size: .86rem; }
+.chisme .arrow { margin-left: auto; width: 18px; height: 18px; color: var(--crema-50); }
+
+/* Reseña */
+.review { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 16px 20px; border-radius: 18px; border: 1px solid var(--linea); text-decoration: none; transition: background-color .2s; }
+.review:active { background: var(--noche-2); }
+@media (hover: hover) { .review:hover { background: var(--noche-2); } }
+.stars { display: flex; gap: 2px; color: var(--naranja); }
+.stars svg { width: 16px; height: 16px; }
+.review b { display: block; font-weight: 600; }
+.review small { display: block; color: var(--crema-50); font-size: .86rem; }
+.review .arrow { margin-left: auto; width: 18px; height: 18px; color: var(--crema-50); }
+
+.foot { margin-top: auto; padding-top: 36px; display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center; font-size: .9rem; color: var(--crema-70); }
+.foot a { text-decoration: underline; text-decoration-color: rgba(251,244,233,.3); text-underline-offset: 4px; }
+
+.in { animation: rise .6s var(--ease) both; }
+.in:nth-child(2) { animation-delay: .06s; } .in:nth-child(3) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .in { animation: none; } }
+</style>
+<script src="data.js" defer></script>
+<script src="core.js" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="logo" href="index.html" aria-label="La EsQuina Gastrobar">
+      <svg viewBox="-6 0 572 412" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="square"><path d="M3 148 L268 402 L558 120"/><path d="M268 152 V402"/><path d="M75 32 L126 60 Q137 52 148 64 L225 118"/><path d="M312 118 L492 10"/></g><g fill="#E78F23"><path d="M95 90 L124 108 L124 196 L98 172 Z"/><path d="M176 150 L218 176 L218 280 L180 246 Z"/><path d="M322 188 L370 150 L368 250 L320 304 Z"/><path d="M398 138 L438 106 L436 190 L398 224 Z"/><path d="M466 86 L498 60 L498 142 L466 168 Z"/></g></svg>
+      <b>La EsQuina</b>
+    </a>
+    <button class="lang" type="button" id="lang" data-i18n-aria="lang.label"><span data-i18n="lang.short">EN</span></button>
+  </header>
+
+  <section class="hello">
+    <h1 id="hi">Bienvenido a la <span>esquina.</span></h1>
+    <p data-i18n="mesa.sub">Todo lo que necesitas desde tu mesa.</p>
+    <span class="table" id="table" hidden><i></i><span></span></span>
+  </section>
+
+  <main>
+    <p class="notice" id="notice" hidden></p>
+
+    <a class="menu-cta in" href="carta.html" data-track="mesa_menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Z"/><path d="M5 18a3 3 0 0 1 3-3h11"/><path d="M9 7h6M9 10.5h4"/></svg>
+      <span><b data-i18n="mesa.menu">Ver el menú</b><small data-i18n="mesa.menuS">Precios y platos del día</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <section class="call in" id="call" aria-live="polite" hidden>
+      <div id="call-pick">
+        <p class="call-h" data-i18n="mesa.call">¿Necesitas algo?</p>
+        <div class="call-btns">
+          <button class="call-btn" type="button" data-motivo="atencion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0V12"/><path d="M14 10.5a1.5 1.5 0 0 1 3 0V12"/><path d="M17 11.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L4.4 14.3a1.5 1.5 0 0 1 2.4-1.8L8 14"/></svg>
+            <span data-i18n="mesa.callBtn">Llamar al mesero</span>
+          </button>
+          <button class="call-btn" type="button" data-motivo="cuenta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+            <span data-i18n="mesa.billBtn">Pedir la cuenta</span>
+          </button>
+        </div>
+      </div>
+      <div id="call-wait" hidden>
+        <div class="call-st" id="call-st"><span class="dot" aria-hidden="true"></span><span><b id="call-t"></b><small id="call-s"></small></span></div>
+        <button class="call-x" type="button" id="call-x" data-i18n="mesa.callCancel">Cancelar aviso</button>
+      </div>
+      <p class="call-msg" id="call-msg" hidden></p>
+    </section>
+
+    <section class="wifi in" id="wifi" aria-labelledby="wifi-h" hidden>
+      <div class="wifi-h" id="wifi-h">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.3" r="1" fill="currentColor"/></svg>
+        <span data-i18n="mesa.wifi">Wi‑Fi</span>
+      </div>
+      <dl>
+        <dt data-i18n="mesa.wifiNet">Red</dt><dd id="wifi-net">—</dd>
+        <dt data-i18n="mesa.wifiPass">Contraseña</dt><dd class="pass" id="wifi-pass">—</dd>
+      </dl>
+      <button class="copy" type="button" id="wifi-copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <span data-i18n="mesa.wifiCopy">Copiar contraseña</span>
+      </button>
+    </section>
+
+    <a class="chisme in" href="chisme.html" data-track="mesa_chisme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+      <span><b>Kit para echar chisme</b><small>Giren la botella: temas nuevos cada día</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="review in" id="review" href="#" target="_blank" rel="noopener" data-track="resena">
+      <span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8L12 2.8Z"/></svg></span>
+      <span><b data-i18n="mesa.review">Déjanos tu reseña</b><small data-i18n="mesa.reviewS">Nos ayuda muchísimo en Google</small></span>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+  </main>
+
+  <footer class="foot">
+    <a id="ig" href="https://www.instagram.com/laesquinard" target="_blank" rel="noopener" data-i18n="mesa.ig">Síguenos en Instagram</a>
+    <a href="index.html" data-i18n="mesa.site">Ver el sitio completo</a>
+  </footer>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { Store, I18N, Local, track, $, esc } = ESQ;
+  // Mesa opcional: mesa.html?m=5
+  const m = (new URLSearchParams(location.search).get("m") || "").replace(/[^\w-]/g, "").slice(0, 6);
+  Local.set(m);
+
+  function render() {
+    const D = Store.load(), n = D.negocio, w = D.wifi || {};
+    I18N.apply();
+    const [a, b] = I18N.t("mesa.hi").split(/ (?=\S+$)/); // última palabra en naranja
+    $("#hi").innerHTML = `${esc(a)} <span>${esc(b || "")}</span>`;
+    $("#table").hidden = !m;
+    $("#table span").textContent = I18N.t("mesa.table", { m });
+    const av = I18N.f(D.aviso, "texto");
+    $("#notice").hidden = !(D.aviso.activo && av); $("#notice").textContent = av;
+
+    $("#wifi").hidden = !(w.activo && w.red);
+    $("#wifi-net").textContent = w.red || "—";
+    const pass = $("#wifi-pass"), copy = $("#wifi-copy");
+    if (w.clave) { pass.textContent = w.clave; pass.classList.remove("muted"); copy.hidden = false; }
+    else { pass.textContent = I18N.t("mesa.wifiAsk"); pass.classList.add("muted"); copy.hidden = true; }
+
+    $("#review").href = n.resena || n.mapa;
+    $("#ig").href = "https://www.instagram.com/" + n.instagram;
+  }
+
+  $("#wifi-copy").addEventListener("click", async () => {
+    const pass = (Store.load().wifi || {}).clave || "";
+    try { await navigator.clipboard.writeText(pass); }
+    catch { const r = document.createRange(); r.selectNodeContents($("#wifi-pass")); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand("copy"); }
+    const b = $("#wifi-copy"), s = $("span", b);
+    b.classList.add("done"); s.textContent = I18N.t("mesa.wifiCopied");
+    track("wifi_copiado");
+    setTimeout(() => { b.classList.remove("done"); s.textContent = I18N.t("mesa.wifiCopy"); }, 2200);
+  });
+  document.addEventListener("click", (e) => { const a = e.target.closest("[data-track]"); if (a) track(a.dataset.track); });
+  $("#lang").addEventListener("click", () => { I18N.set(I18N.lang === "es" ? "en" : "es"); render(); });
+
+  I18N.init();
+  Store.onChange(render);
+  render();
+  track("mesa_qr");
+
+  /* ---- Llamar al mesero: solo si hay mesa en el QR y el servidor de sala responde ---- */
+  let call = null, motivoUlt = "atencion", cancelando = false;
+  const callBox = $("#call"), msg = $("#call-msg");
+  function renderCall() {
+    $("#call-pick").hidden = !!call; $("#call-wait").hidden = !call;
+    if (!call) return;
+    const on = call.estado === "aceptada";
+    $("#call-st").classList.toggle("on", on);
+    $("#call-t").textContent = on ? I18N.t("mesa.callOn", { w: call.mesero || "" }) : I18N.t(call.motivo === "cuenta" ? "mesa.billSent" : "mesa.callSent");
+    $("#call-s").textContent = I18N.t(on ? "mesa.callOnS" : "mesa.callSentS");
+  }
+  function flash(t) { msg.textContent = t; msg.hidden = false; clearTimeout(flash.t); flash.t = setTimeout(() => (msg.hidden = true), 4000); }
+  async function api(url, body) {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.error); return d;
+  }
+  if (m && window.EventSource) {
+    fetch("/api/mesa/" + encodeURIComponent(m)).then((r) => r.ok ? r.json() : null).then((d) => {
+      if (!d || !d.existe) return;
+      callBox.hidden = false;
+      const es = new EventSource("/api/stream?mesa=" + encodeURIComponent(m));
+      es.addEventListener("estado", (e) => {
+        const d = JSON.parse(e.data);
+        if (call && !d.llamada && !cancelando) { flash(I18N.t("mesa.callDone")); if (navigator.vibrate) navigator.vibrate(60); }
+        call = d.llamada; renderCall();
+      });
+    }).catch(() => {});
+  }
+  document.querySelectorAll(".call-btn").forEach((b) => b.addEventListener("click", async () => {
+    document.querySelectorAll(".call-btn").forEach((x) => (x.disabled = true));
+    try { motivoUlt = b.dataset.motivo; const d = await api("/api/llamadas", { mesa: m, motivo: motivoUlt }); call = d.llamada; renderCall(); track("mesa_llamar_" + motivoUlt); }
+    catch (e) { flash(e.message || I18N.t("mesa.callErr")); }
+    document.querySelectorAll(".call-btn").forEach((x) => (x.disabled = false));
+  }));
+  $("#call-x").addEventListener("click", async () => {
+    if (!call) return;
+    cancelando = true;
+    try { const d = await api("/api/llamadas/" + call.id + "/cancelar", { mesa: m }); call = d.llamada; renderCall(); } catch (e) { flash(e.message); }
+    cancelando = false;
+  });
+  window.addEventListener("esquina:lang", renderCall);
+});
+</script>
+</body>
+</html>

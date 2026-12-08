@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tarjetas QR para mesas · La EsQuina</title>
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,401,500,700,701&display=swap" rel="stylesheet">
+<style>
+:root { --naranja: #E78F23; --noche: #0B0B0B; --crema: #FBF4E9; --font: "Sentient", Georgia, serif; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: #e9e2d6; color: var(--noche); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar { position: sticky; top: 0; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 24px; background: var(--noche); color: var(--crema); }
+.bar p { margin: 0; font-size: .92rem; opacity: .8; }
+.bar button { height: 42px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--naranja); color: var(--noche); font: 500 1rem var(--font); cursor: pointer; }
+.sheet { width: 210mm; min-height: 297mm; margin: 24px auto; padding: 10mm; background: #fff; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10mm; box-shadow: 0 10px 40px rgba(0,0,0,.15); }
+.card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 9mm 8mm 8mm; border-radius: 4mm; background: var(--noche); color: var(--crema); text-align: center; overflow: hidden; }
+.card::after { content: ""; position: absolute; inset: 3mm; border: .4mm solid rgba(231,143,35,.45); border-radius: 2.5mm; pointer-events: none; }
+.logo { display: flex; flex-direction: column; align-items: center; gap: 2mm; }
+.logo svg { width: 24mm; color: var(--crema); }
+.logo b { font-size: 8mm; font-style: italic; line-height: 1; }
+.logo small { font-size: 2.6mm; letter-spacing: .3em; text-transform: uppercase; color: var(--naranja); }
+.qr { width: 46mm; height: 46mm; padding: 3mm; background: #fff; border-radius: 3mm; }
+.qr img { width: 100%; height: 100%; display: block; }
+.cta b { display: block; font-size: 5.6mm; font-style: italic; }
+.cta span { display: block; margin-top: 1mm; font-size: 3.4mm; opacity: .7; }
+.url { font-size: 2.8mm; letter-spacing: .06em; color: var(--naranja); }
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .bar { display: none; }
+  .sheet { margin: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <p>4 tarjetas por hoja A4. Recórtalas y ponlas en las mesas (caben en un portatarjetas de 10 × 14 cm).</p>
+  <button type="button" onclick="print()">Imprimir</button>
+</div>
+<div class="sheet" id="sheet"></div>
+<template id="tpl">
+  <div class="card">
+    <div class="logo">
+      <svg viewBox="-6 0 572 412" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"><path d="M3 148 L268 402 L558 120"/><path d="M268 152 V402"/><path d="M75 32 L126 60 Q137 52 148 64 L225 118"/><path d="M312 118 L492 10"/></g><g fill="#E78F23"><path d="M95 90 L124 108 L124 196 L98 172 Z"/><path d="M176 150 L218 176 L218 280 L180 246 Z"/><path d="M322 188 L370 150 L368 250 L320 304 Z"/><path d="M398 138 L438 106 L436 190 L398 224 Z"/><path d="M466 86 L498 60 L498 142 L466 168 Z"/></g></svg>
+      <b>La EsQuina</b><small>Gastrobar</small>
+    </div>
+    <div class="qr"><img src="assets/qr-mesa.svg" alt="Código QR de la carta"></div>
+    <div class="cta"><b>Menú, Wi‑Fi y más</b><span>Scan for menu &amp; Wi‑Fi</span></div>
+    <span class="url">laesquinard.com/mesa</span>
+  </div>
+</template>
+<script>
+const t = document.getElementById("tpl"), s = document.getElementById("sheet");
+for (let i = 0; i < 4; i++) s.appendChild(t.content.cloneNode(true));
+</script>
+</body>
+</html>

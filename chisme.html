@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E78F23">
+<title>Kit para echar chisme · La EsQuina Gastrobar</title>
+<meta name="description" content="Manual de uso: giren la botella y echen el chisme del día. Temas nuevos todos los días.">
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@500,700,701&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --naranja: #E78F23; --naranja-2: #F2A548; --naranja-3: #C9741A;
+  --noche: #0B0B0B; --crema: #FBF4E9;
+  --serif: "Sentient", Georgia, serif; --sans: "General Sans", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --borde: 2.5px solid var(--noche);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--naranja); }
+body { margin: 0; min-height: 100svh; font: 500 1rem/1.45 var(--sans); color: var(--noche); background: var(--naranja); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+::selection { background: var(--noche); color: var(--naranja); }
+:focus-visible { outline: 3px solid var(--noche); outline-offset: 3px; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.page { max-width: 1080px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom)); }
+
+/* Cabecera */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo svg { width: 44px; }
+.logo b { font: 700 italic 1.2rem/1 var(--serif); }
+.fecha { padding: 6px 12px; border: var(--borde); border-radius: 999px; background: var(--crema); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.titulo { margin: 28px 0 6px; }
+.titulo h1 { margin: 0; font: 700 italic clamp(2.7rem, 11vw, 5.4rem)/.9 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+.titulo h1 small { display: inline-block; margin-top: 10px; padding: 6px 14px 8px; border: var(--borde); border-radius: 999px; background: var(--crema); font: 700 clamp(1rem, 4.2vw, 1.5rem)/1 var(--sans); letter-spacing: .01em; font-style: normal; text-transform: uppercase; vertical-align: middle; }
+.titulo p { margin: 14px 0 0; max-width: 46ch; font-size: 1.02rem; }
+
+/* Reglas tipo mantel */
+.reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: r; }
+.reglas li { position: relative; padding: 14px 14px 14px 50px; border: var(--borde); border-radius: 16px; background: var(--crema); font-size: .93rem; line-height: 1.35; counter-increment: r; }
+.reglas li::before { content: counter(r); position: absolute; left: 12px; top: 12px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--noche); color: var(--crema); font: 700 .95rem/1 var(--sans); transform: rotate(-6deg); }
+.reglas b { font-weight: 700; }
+
+/* Tablero: anillo de números + botella */
+.tablero { display: grid; gap: 22px; margin-top: 30px; align-items: center; }
+@media (min-width: 900px) { .tablero { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; } }
+
+.ruleta { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin: 0 auto; }
+.ruleta::before { content: ""; position: absolute; inset: 15%; border-radius: 50%; border: var(--borde); background-color: var(--crema); background-image: radial-gradient(var(--noche) 1.1px, transparent 1.3px); background-size: 9px 9px; }
+.num { position: absolute; width: 14%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); display: grid; place-items: center; border: var(--borde); border-radius: 12px; background: var(--crema); font: 700 clamp(1rem, 4.4vw, 1.6rem)/1 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; box-shadow: 3px 3px 0 var(--noche); transition: transform .2s var(--ease), background-color .2s, box-shadow .2s; }
+.num:active { transform: translate(-50%, -50%) rotate(var(--r, 0deg)) scale(.94); }
+@media (hover: hover) { .num:hover { background: #fff; } }
+.num.usado { background: var(--naranja-3); color: rgba(11,11,11,.55); box-shadow: none; text-decoration: line-through 3px; }
+.num.activo { background: var(--noche); color: var(--naranja); box-shadow: 3px 3px 0 var(--crema); }
+
+.botella { position: absolute; left: 50%; top: 50%; width: 22%; height: 62%; margin: -31% 0 0 -11%; padding: 0; border: 0; background: none; cursor: pointer; transform: rotate(var(--giro, 0deg)); transition: transform 3.2s cubic-bezier(.12, .6, .1, 1); }
+.botella svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(4px 5px 0 rgba(11,11,11,.25)); }
+.botella:disabled { cursor: progress; }
+.girar { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border: var(--borde); border-radius: 999px; background: var(--noche); color: var(--crema); font-weight: 700; font-size: 1.02rem; letter-spacing: .01em; cursor: pointer; box-shadow: 3px 3px 0 var(--crema); transition: transform .15s var(--ease), box-shadow .15s; white-space: nowrap; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--crema); }
+.btn svg { width: 20px; height: 20px; }
+.btn.claro { background: var(--crema); color: var(--noche); box-shadow: 3px 3px 0 var(--noche); }
+.btn.claro:active { box-shadow: 1px 1px 0 var(--noche); }
+
+/* Tarjeta del tema elegido */
+.tarjeta { position: relative; padding: 26px 24px 22px; border: var(--borde); border-radius: 28px; background: var(--crema); box-shadow: 6px 6px 0 var(--noche); }
+.tarjeta .chip-n { position: absolute; top: -20px; left: 20px; display: grid; place-items: center; min-width: 48px; height: 44px; padding: 0 10px; border: var(--borde); border-radius: 12px; background: var(--noche); color: var(--naranja); font: 700 1.5rem/1 var(--sans); transform: rotate(-5deg); font-variant-numeric: tabular-nums; }
+.tarjeta .cat { display: inline-block; margin: 6px 0 12px; padding: 4px 10px; border-radius: 999px; background: var(--naranja); font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.tarjeta h2 { margin: 0; font: 700 italic clamp(1.8rem, 6.4vw, 2.6rem)/1.04 var(--serif); letter-spacing: -.02em; text-wrap: balance; }
+.tarjeta .ctx { margin: 14px 0 0; font-size: 1rem; color: rgba(11,11,11,.78); }
+.tarjeta .src { margin: 10px 0 0; font-size: .8rem; color: rgba(11,11,11,.55); }
+.tarjeta .acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.tarjeta.vacia h2 { font-size: clamp(1.6rem, 5.6vw, 2.2rem); }
+.tarjeta.pop { animation: pop .5s var(--ease); }
+@keyframes pop { from { transform: scale(.96) rotate(-1deg); opacity: .4; } }
+
+/* Lista de todas las frases */
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 44px 0 14px; }
+.sec-h h3 { margin: 0; font: 700 italic clamp(1.7rem, 6vw, 2.4rem)/1 var(--serif); letter-spacing: -.02em; }
+.sec-h button { padding: 0; border: 0; background: none; font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.nubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.nube { position: relative; display: block; width: 100%; height: 100%; padding: 16px 16px 16px 58px; border: var(--borde); border-radius: 22px 22px 22px 6px; background: var(--crema); text-align: left; cursor: pointer; transition: transform .2s var(--ease), background-color .2s; }
+.nube:active { transform: scale(.98); }
+@media (hover: hover) { .nube:hover { background: #fff; } }
+.nube i { position: absolute; left: 12px; top: 14px; display: grid; place-items: center; width: 34px; height: 34px; border: var(--borde); border-radius: 9px; background: var(--naranja); font: 700 normal 1rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+.nube b { display: block; font: 700 1.02rem/1.25 var(--sans); text-transform: uppercase; letter-spacing: .01em; }
+.nube small { display: block; margin-top: 6px; font-size: .86rem; color: rgba(11,11,11,.66); }
+.nube.usado { background: var(--naranja-3); border-style: dashed; }
+.nube.usado b { text-decoration: line-through 2.5px; opacity: .6; }
+.nube.usado small { opacity: .5; }
+
+/* Datos random */
+.datos { margin-top: 44px; padding: 24px 22px; border: var(--borde); border-radius: 28px; background: var(--noche); color: var(--crema); }
+.datos h3 { margin: 0; font: 700 italic clamp(1.5rem, 5.4vw, 2.1rem)/1.05 var(--serif); color: var(--naranja); text-wrap: balance; }
+.datos ol { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: d; display: grid; gap: 14px; }
+.datos li { position: relative; padding-left: 38px; counter-increment: d; }
+.datos li::before { content: counter(d) "."; position: absolute; left: 0; top: 0; font: 700 1.2rem/1.3 var(--sans); color: var(--naranja); }
+.datos li small { display: block; margin-top: 2px; color: rgba(251,244,233,.6); font-size: .86rem; }
+
+.pie { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-top: 36px; font-size: .9rem; font-weight: 600; }
+.pie p { flex-basis: 100%; margin: 0 0 6px; text-align: center; font-weight: 500; font-size: .82rem; opacity: .75; }
+
+.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); padding: 12px 18px; border-radius: 999px; background: var(--noche); color: var(--crema); font-weight: 600; font-size: .92rem; opacity: 0; pointer-events: none; transition: opacity .25s, transform .35s var(--ease); }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .botella { transition-duration: .01s; }
+  .tarjeta.pop { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="logo" href="mesa.html" aria-label="La EsQuina Gastrobar">
+      <svg viewBox="-6 0 572 412" aria-hidden="true"><g fill="none" stroke="#0B0B0B" stroke-width="16" stroke-linecap="square"><path d="M3 148 L268 402 L558 120"/><path d="M268 152 V402"/><path d="M75 32 L126 60 Q137 52 148 64 L225 118"/><path d="M312 118 L492 10"/></g><g fill="#FBF4E9" stroke="#0B0B0B" stroke-width="6"><path d="M95 90 L124 108 L124 196 L98 172 Z"/><path d="M176 150 L218 176 L218 280 L180 246 Z"/><path d="M322 188 L370 150 L368 250 L320 304 Z"/><path d="M398 138 L438 106 L436 190 L398 224 Z"/><path d="M466 86 L498 60 L498 142 L466 168 Z"/></g></svg>
+      <b>La EsQuina</b>
+    </a>
+    <span class="fecha" id="fecha">Temas de hoy</span>
+  </header>
+
+  <section class="titulo">
+    <h1>Manual de uso <br><small>Kit para echar chisme</small></h1>
+    <p>Temas nuevos todos los días, sacados de lo que está pasando en el país y en el mundo. Giren la botella y que empiece el cuento.</p>
+  </section>
+
+
+  <section class="tablero" aria-label="Ruleta de temas">
+    <div class="ruleta" id="ruleta">
+      <button class="botella" id="botella" type="button" aria-label="Girar la botella">
+        <svg viewBox="0 0 60 170" aria-hidden="true">
+          <path d="M24 4h12v8h-12z" fill="#0B0B0B"/>
+          <path d="M25 12h10v26c0 6 15 14 15 32v86a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V70c0-18 15-26 15-32z" fill="#0B0B0B" stroke="#0B0B0B" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M29 18v18" stroke="#FBF4E9" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+          <rect x="13" y="88" width="34" height="44" rx="4" fill="#E78F23" stroke="#FBF4E9" stroke-width="2.5"/>
+          <text x="30" y="106" text-anchor="middle" font-family="Sentient, Georgia, serif" font-style="italic" font-weight="700" font-size="11" fill="#0B0B0B">La</text>
+          <text x="30" y="121" text-anchor="middle" font-family="Sentient, Georgia, serif" font-style="italic" font-weight="700" font-size="11" fill="#0B0B0B">EsQ</text>
+          <path d="M16 74c2-6 6-10 9-12" stroke="#FBF4E9" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".45"/>
+        </svg>
+      </button>
+    </div>
+
+    <div>
+      <article class="tarjeta vacia" id="tarjeta" aria-live="polite">
+        <span class="chip-n" id="t-n">?</span>
+        <span class="cat" id="t-cat">Su turno</span>
+        <h2 id="t-frase">Giren la botella para sacar el primer tema.</h2>
+        <p class="ctx" id="t-ctx">También pueden tocar un número para elegirlo a mano.</p>
+        <p class="src" id="t-src" hidden></p>
+        <div class="acc">
+          <button class="btn" type="button" id="girar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+            Girar la botella
+          </button>
+          <button class="btn claro" type="button" id="tachar" hidden>Ya lo contamos</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <ol class="reglas" aria-label="Reglas del juego">
+    <li><b>Pidan algo para compartir</b> y acomódense. El chisme con picadera sabe mejor.</li>
+    <li><b>Celulares boca abajo.</b> Solo se vale sacarlo para mostrar la prueba del chisme.</li>
+    <li><b>Giren la botella por turnos</b> y cuenten algo que empiece con la frase que señala el pico. Tachen las que van saliendo.</li>
+    <li><b>No se trata de destruir a nadie</b> ni de inventar cosas. Nada hiriente ni despectivo.</li>
+  </ol>
+
+  <div class="sec-h">
+    <h3>Los 15 de hoy</h3>
+    <button type="button" id="reiniciar">Destachar todo</button>
+  </div>
+  <ul class="nubes" id="nubes"></ul>
+
+  <section class="datos" aria-labelledby="datos-h">
+    <h3 id="datos-h">¿Se quedaron sin tema? Datos random para seguir el chisme</h3>
+    <ol id="datos"></ol>
+  </section>
+
+  <footer class="pie">
+    <p id="actualizado">Los temas se renuevan cada mañana.</p>
+    <a href="carta.html">Ver el menú</a>
+    <a href="mesa.html">Volver a la mesa</a>
+    <a href="https://www.instagram.com/laesquinard" target="_blank" rel="noopener">Instagram</a>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+"use strict";
+/* Fuente de los temas: la hoja de Google "La EsQuina · Kit para echar chisme".
+   Gemini (tarea programada diaria) reescribe la pestaña "chisme"; la web la lee como CSV.
+   Columnas: tipo | n | frase | contexto | categoria | fuente | fecha  (tipo = tema o dato) */
+const SHEET_ID = "13PDPWzNJuRSvFD1NjmONbXxKM5HL0YDx6LCVpTAtQ8w";
+const SHEET_TAB = "chisme";
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`;
+const CACHE_KEY = "esq-chisme-cache-v1";
+
+const RESPALDO = {
+  temas: [
+    ["Lo que más me sorprendió esta semana fue…", "Arranca suave: cada quien cuenta algo que le pasó o que leyó.", "Rompehielos"],
+    ["Si yo fuera presidente por un día…", "Que cada uno diga la primera ley que firmaría.", "País"],
+    ["La noticia que nadie en mi casa entiende es…", "Expliquen una noticia del día como si fuera a un niño.", "País"],
+    ["Lo que está pasando en el mundo que más me preocupa es…", "Mundo, sin peleas: cada quien su opinión.", "Mundo"],
+    ["El último video viral que me mandaron fue…", "Saquen el cel solo para enseñarlo.", "Redes"],
+    ["Mi predicción para el próximo partido es…", "Pelota, fútbol o NBA: apuesten un postre.", "Deportes"],
+    ["La canción que no me puedo sacar de la cabeza es…", "Bonus: tararéenla sin decir el nombre.", "Música"],
+    ["Lo más caro que he visto subir de precio es…", "Del plátano a la gasolina.", "Economía"],
+    ["Un famoso que me cae mal sin razón es…", "Prohibido ofender, se vale reírse.", "Farándula"],
+    ["La app o invento que me cambió la vida fue…", "Tecnología para principiantes.", "Tecnología"],
+    ["El lugar del país al que me iría mañana es…", "Playa, montaña o el campo de la abuela.", "País"],
+    ["Una noticia del mundo que me hizo reír fue…", "Lo más absurdo que leyeron esta semana.", "Mundo"],
+    ["Lo que la gente no sabe de mí es…", "Cierre íntimo: aquí empieza lo bueno.", "Rompehielos"],
+    ["La serie o película que todo el mundo debería ver es…", "Spoilers prohibidos.", "Cultura"],
+    ["Me estaba aguantando la risa cuando…", "El clásico. Cuenten la más vergonzosa.", "Rompehielos"],
+  ].map(([frase, contexto, categoria], i) => ({ n: i + 1, frase, contexto, categoria, fuente: "", fecha: "" })),
+  datos: [
+    { frase: "En promedio pasamos unos 52 minutos al día conversando de otras personas.", contexto: "Chismear es parte de cómo funcionamos en grupo." },
+    { frase: "Conversar en persona libera oxitocina, la hormona del vínculo.", contexto: "La misma que sale con un abrazo." },
+    { frase: "Reírse en grupo ayuda a bajar el cortisol, la hormona del estrés.", contexto: "Por eso salir con los panas se siente tan bien." },
+    { frase: "La mayoría de las conversaciones sobre otros no son negativas.", contexto: "Casi todo es ponerse al día, no destruir a nadie." },
+  ],
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let D = RESPALDO, activo = null, giro = 0, girando = false;
+let usados = new Set();
+const hoyKey = () => "esq-chisme-usados-" + new Date().toLocaleDateString("en-CA", { timeZone: "America/Santo_Domingo" });
+
+/* ---------- CSV ---------- */
+function parseCSV(txt) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) {
+      if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; }
+      else f += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && txt[i + 1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function desdeFilas(rows) {
+  const head = rows.shift().map((h) => h.trim().toLowerCase());
+  const objs = rows.map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()]))).filter((o) => o.frase);
+  const temas = objs.filter((o) => /^tema/i.test(o.tipo)).sort((a, b) => (+a.n || 0) - (+b.n || 0)).slice(0, 15)
+    .map((o, i) => ({ ...o, n: i + 1 }));
+  const datos = objs.filter((o) => /^dato/i.test(o.tipo)).slice(0, 6);
+  if (temas.length < 5) throw new Error("Muy pocos temas en la hoja");
+  return { temas, datos: datos.length ? datos : RESPALDO.datos };
+}
+
+async function cargar() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (c && c.temas) { D = c; pintar(); }
+  } catch {}
+  try {
+    const r = await fetch(CSV_URL + "&_=" + Math.floor(Date.now() / 6e5), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const datos = desdeFilas(parseCSV(await r.text()));
+    D = datos;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(D));
+  } catch (e) { console.warn("No se pudo leer la hoja, uso respaldo:", e.message); }
+  pintar();
+}
+
+/* ---------- Pintar ---------- */
+function posiciones() {
+  const ring = $("#ruleta");
+  ring.querySelectorAll(".num").forEach((n) => n.remove());
+  const N = D.temas.length;
+  D.temas.forEach((t, i) => {
+    const a = (i / N) * 2 * Math.PI - Math.PI / 2;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "num"; b.dataset.i = i;
+    b.style.left = 50 + 41.5 * Math.cos(a) + "%";
+    b.style.top = 50 + 41.5 * Math.sin(a) + "%";
+    b.style.setProperty("--r", (i % 2 ? 4 : -4) + "deg");
+    b.textContent = t.n;
+    b.setAttribute("aria-label", `Tema ${t.n}: ${t.frase}`);
+    ring.append(b);
+  });
+}
+
+function pintar() {
+  posiciones();
+  $("#nubes").innerHTML = D.temas.map((t, i) => `
+    <li><button class="nube" type="button" data-i="${i}">
+      <i>${t.n}</i><b>${esc(t.frase)}</b>${t.contexto ? `<small>${esc(t.contexto)}</small>` : ""}
+    </button></li>`).join("");
+  $("#datos").innerHTML = D.datos.map((d) => `<li>${esc(d.frase)}${d.contexto ? `<small>${esc(d.contexto)}</small>` : ""}</li>`).join("");
+
+  const f = (D.temas.find((t) => t.fecha && t.fecha !== "hoy") || {}).fecha;
+  $("#actualizado").textContent = f ? `Temas actualizados: ${f}. Se renuevan cada mañana.` : "Los temas se renuevan cada mañana.";
+  $("#fecha").textContent = new Date().toLocaleDateString("es-DO", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Santo_Domingo" });
+  marcar();
+  if (activo != null && D.temas[activo]) mostrar(activo, false);
+}
+
+function marcar() {
+  document.querySelectorAll(".num").forEach((b) => {
+    b.classList.toggle("usado", usados.has(+b.dataset.i));
+    b.classList.toggle("activo", +b.dataset.i === activo);
+  });
+  document.querySelectorAll(".nube").forEach((b) => b.classList.toggle("usado", usados.has(+b.dataset.i)));
+  $("#tachar").textContent = usados.has(activo) ? "Destachar" : "Ya lo contamos";
+}
+
+function mostrar(i, anim = true) {
+  activo = i;
+  const t = D.temas[i], card = $("#tarjeta");
+  card.classList.remove("vacia");
+  $("#t-n").textContent = t.n;
+  $("#t-cat").textContent = t.categoria || "Tema";
+  $("#t-frase").textContent = t.frase;
+  $("#t-ctx").textContent = t.contexto || "";
+  $("#t-ctx").hidden = !t.contexto;
+  const src = t.fuente && t.fuente !== "La EsQuina" ? "Fuente: " + t.fuente : "";
+  $("#t-src").textContent = src; $("#t-src").hidden = !src;
+  $("#tachar").hidden = false;
+  $("#girar").lastChild.textContent = " Girar otra vez";
+  if (anim && !reduce) { card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop"); }
+  marcar();
+}
+
+function guardarUsados() { localStorage.setItem(hoyKey(), JSON.stringify([...usados])); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2200); }
+
+/* ---------- Botella ---------- */
+function girar() {
+  if (girando) return;
+  const N = D.temas.length;
+  let libres = D.temas.map((_, i) => i).filter((i) => !usados.has(i) && i !== activo);
+  if (!libres.length) libres = D.temas.map((_, i) => i).filter((i) => i !== activo);
+  if (!libres.length) libres = [0];
+  const destino = libres[Math.floor(Math.random() * libres.length)];
+  const objetivo = (destino / N) * 360;
+  const actual = ((giro % 360) + 360) % 360;
+  const vueltas = reduce ? 0 : 360 * (3 + Math.floor(Math.random() * 2));
+  giro += vueltas + ((objetivo - actual + 360) % 360);
+  girando = true;
+  const bot = $("#botella");
+  bot.disabled = true; $("#girar").disabled = true;
+  document.querySelectorAll(".num.activo").forEach((b) => b.classList.remove("activo"));
+  bot.style.setProperty("--giro", giro + "deg");
+  const fin = () => { girando = false; bot.disabled = false; $("#girar").disabled = false; mostrar(destino); if (navigator.vibrate) navigator.vibrate(30); };
+  if (reduce) fin(); else setTimeout(fin, 3250);
+}
+
+/* ---------- Eventos ---------- */
+$("#botella").addEventListener("click", girar);
+$("#girar").addEventListener("click", girar);
+$("#ruleta").addEventListener("click", (e) => {
+  const b = e.target.closest(".num"); if (!b || girando) return;
+  const i = +b.dataset.i, N = D.temas.length;
+  const actual = ((giro % 360) + 360) % 360;
+  giro += ((i / N) * 360 - actual + 360) % 360;
+  $("#botella").style.setProperty("--giro", giro + "deg");
+  mostrar(i);
+});
+$("#nubes").addEventListener("click", (e) => {
+  const b = e.target.closest(".nube"); if (!b) return;
+  const i = +b.dataset.i;
+  usados.has(i) ? usados.delete(i) : usados.add(i);
+  guardarUsados(); marcar();
+});
+$("#tachar").addEventListener("click", () => {
+  if (activo == null) return;
+  if (usados.has(activo)) usados.delete(activo);
+  else { usados.add(activo); if (usados.size === D.temas.length) toast("¡Se los gozaron todos! Pidan otra ronda."); }
+  guardarUsados(); marcar();
+});
+$("#reiniciar").addEventListener("click", () => { usados.clear(); guardarUsados(); marcar(); toast("Listo, todo destachado."); });
+
+try { usados = new Set(JSON.parse(localStorage.getItem(hoyKey())) || []); } catch {}
+cargar();
+})();
+</script>
+</body>
+</html>

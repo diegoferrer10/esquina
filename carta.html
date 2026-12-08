@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="description" content="Carta de La EsQuina Gastrobar, Constanza. Parrilla, cortes Angus, hamburguesas, mofongos y más.">
+<title>Carta · La EsQuina Gastrobar</title>
+<link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@400,401,500,700,701&display=swap" rel="stylesheet">
+<style>
+:root { --naranja: #E78F23; --noche: #0B0B0B; --crema: #FBF4E9; --crema-2: #F3E8D6; --ambar: #8F5400; --humo: #555; --linea: rgba(11,11,11,.13); --font: "Sentient", Georgia, serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.02rem/1.45 var(--font); background: var(--crema); color: var(--noche); -webkit-font-smoothing: antialiased; }
+h1, h2 { margin: 0; font-weight: 700; font-style: italic; line-height: 1.05; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.top { background: var(--noche); color: var(--crema); padding: 22px 20px 26px; }
+.top-in, .wrap { max-width: 760px; margin: 0 auto; }
+.top-in { display: flex; align-items: center; gap: 14px; }
+.top svg { width: 58px; flex: none; }
+.top h1 { font-size: 2rem; }
+.top small { display: block; margin-top: 2px; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--naranja); }
+.lang { margin-left: auto; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(251,244,233,.25); background: transparent; color: var(--crema); font: 500 .85rem var(--font); cursor: pointer; }
+.status { display: flex; align-items: center; gap: 8px; max-width: 760px; margin: 14px auto 0; font-size: .9rem; color: rgba(251,244,233,.75); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #777; }
+.status.open i { background: var(--naranja); }
+.notice { background: var(--naranja); padding: 9px 20px; text-align: center; font-weight: 500; font-size: .92rem; }
+.cats { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px 20px; background: rgba(251,244,233,.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); scrollbar-width: none; }
+.cats::-webkit-scrollbar { display: none; }
+.cats a { flex: none; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--linea); text-decoration: none; font-size: .92rem; font-weight: 500; white-space: nowrap; }
+.cats a.on { background: var(--noche); color: var(--crema); border-color: var(--noche); }
+main { padding: 8px 20px 40px; }
+section { padding-top: 30px; }
+.ch { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 2px solid var(--noche); }
+.ch h2 { font-size: 1.9rem; }
+.ch span { font-size: .85rem; color: var(--ambar); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 13px 0; border-bottom: 1px solid var(--linea); }
+.row { display: flex; align-items: baseline; gap: 10px; }
+.n { font-weight: 500; }
+.dots { flex: 1; border-bottom: 1.5px dotted rgba(11,11,11,.3); transform: translateY(-4px); min-width: 12px; }
+.p { font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.d { margin: 3px 0 0; font-size: .92rem; color: var(--humo); }
+.tag { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; background: var(--crema-2); color: var(--ambar); font-size: .76rem; font-weight: 500; }
+li.out .n, li.out .p, li.out .d { opacity: .45; }
+li.out .n { text-decoration: line-through; }
+.out-tag { display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: #fde7e4; color: #8c1d18; font-size: .76rem; font-weight: 500; vertical-align: middle; text-decoration: none; }
+.order { display: block; margin: 36px 0 0; padding: 18px 20px; border-radius: 14px; background: var(--noche); color: var(--crema); text-decoration: none; font-weight: 500; text-align: center; }
+.order:hover { background: #1c1917; }
+footer { padding: 24px 20px calc(30px + env(safe-area-inset-bottom)); text-align: center; color: var(--humo); font-size: .88rem; }
+footer a { color: var(--ambar); }
+</style>
+<script src="data.js" defer></script>
+<script src="core.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <svg viewBox="-6 0 572 412" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="square"><path d="M3 148 L268 402 L558 120"/><path d="M268 152 V402"/><path d="M75 32 L126 60 Q137 52 148 64 L225 118"/><path d="M312 118 L492 10"/></g><g fill="#E78F23"><path d="M95 90 L124 108 L124 196 L98 172 Z"/><path d="M176 150 L218 176 L218 280 L180 246 Z"/><path d="M322 188 L370 150 L368 250 L320 304 Z"/><path d="M398 138 L438 106 L436 190 L398 224 Z"/><path d="M466 86 L498 60 L498 142 L466 168 Z"/></g></svg>
+    <div><h1>La EsQuina</h1><small data-i18n="carta.title">Carta</small></div>
+    <button class="lang" type="button" id="lang" data-i18n-aria="lang.label"><span data-i18n="lang.switch">English</span></button>
+  </div>
+  <p class="status" id="status"><i></i><span></span></p>
+</header>
+<div class="notice" id="notice" hidden></div>
+<nav class="cats" id="cats" aria-label="Categorías"></nav>
+<main class="wrap" id="carta"></main>
+<footer><span id="ftr"></span> · <a href="index.html">laesquinard.com</a></footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const { Store, I18N, track, $, $$, esc, money, statusText } = ESQ;
+  let DATA;
+  function render() {
+    DATA = Store.load();
+    I18N.apply();
+    const s = statusText(DATA);
+    $("#status").classList.toggle("open", s.open);
+    $("#status span").textContent = s.long;
+    const av = I18N.f(DATA.aviso, "texto");
+    $("#notice").hidden = !(DATA.aviso.activo && av); $("#notice").textContent = av;
+    const cats = DATA.menu.map((c) => ({ c, items: c.items.filter((i) => !i.oculto) })).filter((x) => x.items.length);
+    $("#cats").innerHTML = cats.map(({ c }) => `<a href="#c-${c.id}">${esc(I18N.f(c, "cat"))}</a>`).join("");
+    $("#carta").innerHTML = cats.map(({ c, items }) => `<section id="c-${c.id}">
+      <div class="ch"><h2>${esc(I18N.f(c, "cat"))}</h2>${c.nota ? `<span>${esc(I18N.f(c, "nota"))}</span>` : ""}</div>
+      <ul>${items.map((it) => `<li class="${it.agotado ? "out" : ""}">
+        <div class="row"><span class="n">${esc(it.nombre)}</span>${it.agotado ? `<span class="out-tag">${I18N.t("item.soldout")}</span>` : ""}<span class="dots"></span><span class="p">${it.precio == null ? I18N.t("item.ask") : money(it.precio)}</span></div>
+        ${I18N.f(it, "desc") ? `<p class="d">${esc(I18N.f(it, "desc"))}</p>` : ""}
+        ${it.tag ? `<span class="tag">${esc(I18N.t("tag." + it.tag))}</span>` : ""}
+      </li>`).join("")}</ul></section>`).join("") +
+      (DATA.pedidos.activos && !ESQ.Local.active() ? `<a class="order" href="menu.html">${I18N.t("carta.order")}</a>` : "");
+    $("#ftr").textContent = `${DATA.negocio.direccion}, ${DATA.negocio.ciudad} · ${DATA.negocio.telefono}`;
+    spy();
+  }
+  let obs;
+  function spy() {
+    obs && obs.disconnect();
+    const links = $$("#cats a");
+    obs = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      links.forEach((a) => {
+        const on = a.getAttribute("href") === "#" + en.target.id;
+        a.classList.toggle("on", on);
+        if (on) $("#cats").scrollTo({ left: a.offsetLeft - 20, behavior: "smooth" });
+      });
+    }), { rootMargin: "-30% 0px -65% 0px" });
+    $$("#carta section").forEach((s) => obs.observe(s));
+  }
+  I18N.init();
+  $("#lang").addEventListener("click", () => { I18N.set(I18N.lang === "es" ? "en" : "es"); render(); });
+  Store.onChange(render);
+  setInterval(() => { const s = statusText(DATA); $("#status span").textContent = s.long; }, 60000);
+  render();
+  track("carta_qr");
+});
+</script>
+</body>
+</html>
