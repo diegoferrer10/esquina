@@ -40,6 +40,10 @@ a { color: inherit; }
 .titulo h1 { margin: 0; font: 700 italic clamp(2.7rem, 11vw, 5.4rem)/.9 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
 .titulo h1 small { display: inline-block; margin-top: 10px; padding: 6px 14px 8px; border: var(--borde); border-radius: 999px; background: var(--crema); font: 700 clamp(1rem, 4.2vw, 1.5rem)/1 var(--sans); letter-spacing: .01em; font-style: normal; text-transform: uppercase; vertical-align: middle; }
 .titulo p { margin: 14px 0 0; max-width: 46ch; font-size: 1.02rem; }
+.ediciones { display: inline-flex; gap: 4px; margin-top: 18px; padding: 4px; border: var(--borde); border-radius: 999px; background: var(--crema); }
+.ediciones a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; transition: background-color .2s, color .2s; }
+@media (hover: hover) { .ediciones a:not([aria-current]):hover { background: rgba(11,11,11,.08); } }
+.ediciones a[aria-current] { background: var(--noche); color: var(--naranja); }
 
 /* Reglas tipo mantel */
 .reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 34px 0 0; padding: 0; list-style: none; counter-reset: r; }
@@ -128,8 +132,12 @@ a { color: inherit; }
   </header>
 
   <section class="titulo">
-    <h1>Manual de uso <br><small>Kit para echar chisme</small></h1>
-    <p>Temas nuevos todos los días, sacados de lo que está pasando en el país y en el mundo. Giren la botella y que empiece el cuento.</p>
+    <h1>Manual de uso <br><small id="ed-titulo">Kit para echar chisme</small></h1>
+    <p id="ed-intro">Temas nuevos todos los días, sacados de lo que está pasando en el país y en el mundo. Giren la botella y que empiece el cuento.</p>
+    <nav class="ediciones" aria-label="Edición del kit">
+      <a href="chisme.html" data-ed="noticias">Noticias</a>
+      <a href="farandula.html" data-ed="farandula">Farándula</a>
+    </nav>
   </section>
 
 
@@ -174,7 +182,7 @@ a { color: inherit; }
   </ol>
 
   <div class="sec-h">
-    <h3>Los 15 de hoy</h3>
+    <h3 id="ed-lista">Los 15 de hoy</h3>
     <button type="button" id="reiniciar">Destachar todo</button>
   </div>
   <ul class="nubes" id="nubes"></ul>
@@ -200,11 +208,40 @@ a { color: inherit; }
    Gemini (tarea programada diaria) reescribe la pestaña "chisme"; la web la lee como CSV.
    Columnas: tipo | n | frase | contexto | categoria | fuente | fecha  (tipo = tema o dato) */
 const SHEET_ID = "13PDPWzNJuRSvFD1NjmONbXxKM5HL0YDx6LCVpTAtQ8w";
-const SHEET_TAB = "chisme";
+/* Dos ediciones con la misma página: chisme.html (pestaña "chisme") y farandula.html (pestaña "farandula").
+   farandula.html es una copia exacta de este archivo; la edición se elige por el nombre del archivo o ?ed=farandula. */
+const ES_FARANDULA = /farandula/i.test(location.pathname) || new URLSearchParams(location.search).get("ed") === "farandula";
+const SHEET_TAB = ES_FARANDULA ? "farandula" : "chisme";
 const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`;
-const CACHE_KEY = "esq-chisme-cache-v1";
+const CACHE_KEY = "esq-" + SHEET_TAB + "-cache-v1";
 
-const RESPALDO = {
+const RESPALDO_FARANDULA = {
+  temas: [
+    ["El famoso con el que me tomaría un café es…", "Y qué le preguntarías primero.", "Farándula"],
+    ["La canción de Juan Luis Guerra que me sé completa es…", "Si se la saben, cántenla.", "Música"],
+    ["El concierto al que no perdono no haber ido fue…", "Cuenten el que se perdieron y por qué.", "Música"],
+    ["El reality show que vi completo sin vergüenza fue…", "Aquí nadie juzga.", "TV"],
+    ["La pareja famosa que más me ha dolido que termine fue…", "Nostalgia de farándula.", "Farándula"],
+    ["El artista urbano dominicano que más pongo es…", "Dembow, bachata, merengue: defiendan su gusto.", "Música"],
+    ["El look de alfombra roja que nunca olvidaré fue…", "Para bien o para mal.", "Moda"],
+    ["Si yo fuera influencer, mi contenido sería…", "Cada uno su nicho.", "Redes"],
+    ["La película que vi en el cine más veces fue…", "Y con quién la fueron a ver.", "Cine"],
+    ["El famoso que me encontré en persona fue…", "Si nunca les pasó, digan con quién les gustaría.", "Farándula"],
+    ["La serie que todo el mundo vio menos yo es…", "Confiesen.", "Series"],
+    ["El premio que le daría a un artista dominicano es…", "Grammy, Soberano o uno inventado.", "Premios"],
+    ["La canción que me recuerda a mi primer amor es…", "Bonus: digan el año.", "Música"],
+    ["El chisme de famosos que más me entretuvo este año fue…", "Solo lo que ya salió en los medios.", "Farándula"],
+    ["Si mi vida fuera una telenovela, se llamaría…", "Y quién haría de villano.", "TV"],
+  ].map(([frase, contexto, categoria], i) => ({ n: i + 1, frase, contexto, categoria, fuente: "", fecha: "" })),
+  datos: [
+    { frase: "Juan Luis Guerra es uno de los artistas dominicanos con más Latin Grammy en la historia.", contexto: "Su álbum Bachata Rosa llevó la bachata a todo el mundo." },
+    { frase: "Los Premios Soberano son los premios más importantes de la farándula dominicana.", contexto: "Los entrega cada año la Asociación de Cronistas de Arte (Acroarte)." },
+    { frase: "El merengue y la bachata fueron declarados Patrimonio Cultural Inmaterial por la UNESCO.", contexto: "El merengue en 2016 y la bachata en 2019." },
+    { frase: "Una alfombra roja de los Óscar mide unos 150 metros de largo.", contexto: "Se tarda días en instalarla antes de la gala." },
+  ],
+};
+
+const RESPALDO_NOTICIAS = {
   temas: [
     ["Lo que más me sorprendió esta semana fue…", "Arranca suave: cada quien cuenta algo que le pasó o que leyó.", "Rompehielos"],
     ["Si yo fuera presidente por un día…", "Que cada uno diga la primera ley que firmaría.", "País"],
@@ -234,9 +271,10 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const RESPALDO = ES_FARANDULA ? RESPALDO_FARANDULA : RESPALDO_NOTICIAS;
 let D = RESPALDO, activo = null, giro = 0, girando = false;
 let usados = new Set();
-const hoyKey = () => "esq-chisme-usados-" + new Date().toLocaleDateString("en-CA", { timeZone: "America/Santo_Domingo" });
+const hoyKey = () => "esq-" + SHEET_TAB + "-usados-" + new Date().toLocaleDateString("en-CA", { timeZone: "America/Santo_Domingo" });
 
 /* ---------- CSV ---------- */
 function parseCSV(txt) {
@@ -386,6 +424,17 @@ $("#tachar").addEventListener("click", () => {
   guardarUsados(); marcar();
 });
 $("#reiniciar").addEventListener("click", () => { usados.clear(); guardarUsados(); marcar(); toast("Listo, todo destachado."); });
+
+if (ES_FARANDULA) {
+  document.title = "Kit para echar chisme · Edición farándula · La EsQuina Gastrobar";
+  $("#ed-titulo").textContent = "Kit de chisme · Farándula";
+  $("#ed-intro").textContent = "Lo que está pasando con los famosos de aquí y de afuera: música, premios, series, realities y redes. Temas nuevos cada mañana. Giren la botella.";
+  $("#ed-lista").textContent = "Los 15 de la farándula de hoy";
+  $("#datos-h").textContent = "¿Se quedaron sin tema? Datos de farándula para seguir el chisme";
+}
+document.querySelectorAll(".ediciones a").forEach((a) => {
+  if ((a.dataset.ed === "farandula") === ES_FARANDULA) a.setAttribute("aria-current", "page");
+});
 
 try { usados = new Set(JSON.parse(localStorage.getItem(hoyKey())) || []); } catch {}
 cargar();
